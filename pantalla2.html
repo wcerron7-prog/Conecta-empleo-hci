@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONECTA EMPLEO — Selección y Currículum</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hci-body">
+  <main class="screen-container screen-container--wide" aria-label="Pantalla 2: Tipo de empleo, distrito y currículum">
+    <!-- Cabecera superior con botón de ayuda arriba a la derecha según boceto -->
+    <header class="top-bar-p2">
+      <div>
+        <h1 class="brand-title brand-title--left">CONECTA EMPLEO</h1>
+        <p id="saludo-usuario" class="screen-subtitle">Configura tu búsqueda laboral</p>
+      </div>
+
+      <button
+        type="button"
+        id="btn-ayuda-p2"
+        class="help-fab-top"
+        aria-haspopup="dialog"
+        aria-controls="modal-ayuda-p2"
+        title="Ayuda y dudas sobre selección"
+      >
+        ? ayuda
+      </button>
+    </header>
+
+    <!-- Formulario fiel al boceto en papel -->
+    <form id="form-pantalla2" class="p2-rows" novalidate>
+      <!-- Fila 1: Tipo de empleo -->
+      <div class="p2-row">
+        <label for="select-tipo-empleo" class="p2-label">Tipo de empleo:</label>
+        <div class="p2-control">
+          <select id="select-tipo-empleo" class="p2-select" required>
+            <option value="">Seleccionar &#9662;</option>
+            <option value="Tiempo completo">Tiempo completo</option>
+            <option value="Medio tiempo">Medio tiempo</option>
+            <option value="Prácticas preprofesionales">Prácticas preprofesionales</option>
+            <option value="Remoto / Híbrido">Remoto / Híbrido</option>
+            <option value="Por proyecto / Freelance">Por proyecto / Freelance</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Fila 2: Distrito -->
+      <div class="p2-row">
+        <label for="select-distrito" class="p2-label">Distrito :</label>
+        <div class="p2-control">
+          <select id="select-distrito" class="p2-select" required>
+            <option value="">Seleccionar</option>
+            <option value="Ventanilla">Ventanilla</option>
+            <option value="Callao">Callao</option>
+            <option value="San Miguel">San Miguel</option>
+            <option value="Miraflores">Miraflores</option>
+            <option value="San Isidro">San Isidro</option>
+            <option value="Santiago de Surco">Santiago de Surco</option>
+            <option value="Los Olivos">Los Olivos</option>
+            <option value="San Juan de Lurigancho">San Juan de Lurigancho</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Fila 3: Curriculum con botón Enviar + ícono clip -->
+      <div class="p2-row">
+        <span class="p2-label">Curriculum :</span>
+        <div class="p2-control">
+          <div class="cv-box">
+            <button
+              type="button"
+              id="btn-adjuntar-cv"
+              class="cv-clip-trigger"
+              aria-label="Seleccionar archivo de currículum"
+              title="Adjuntar archivo PDF o DOC"
+            >
+              <span id="cv-nombre-archivo" class="cv-status-text">Adjuntar archivo</span>
+              <span class="clip-icon" aria-hidden="true">&#128206;</span>
+            </button>
+
+            <input
+              type="file"
+              id="input-cv"
+              accept=".pdf,.doc,.docx"
+              hidden
+            />
+
+            <button
+              type="submit"
+              id="btn-enviar-cv"
+              class="cv-send-btn"
+            >
+              Enviar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retroalimentación visual HCI -->
+      <p id="feedback-p2" class="p2-feedback" role="status" aria-live="polite"></p>
+
+      <!-- Navegación entre pantallas -->
+      <nav class="nav-footer" aria-label="Navegación entre interfaces">
+        <a href="index.html" class="btn-neutral nav-link-btn">&larr; Anterior</a>
+        <a href="pantalla3.html" id="link-pantalla3" class="next-btn nav-link-btn">Siguiente &rarr;</a>
+      </nav>
+    </form>
+  </main>
+
+  <!-- Ventana flotante de Ayuda para escribir dudas (con simulación IA identificada) -->
+  <div
+    id="modal-ayuda-p2"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-ayuda-p2"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="titulo-ayuda-p2" class="modal-title">Ayuda sobre tu selección</h2>
+        <button
+          type="button"
+          id="btn-cerrar-ayuda-p2"
+          class="modal-close"
+          aria-label="Cerrar ventana de ayuda"
+        >
+          &times;
+        </button>
+      </div>
+
+      <p class="modal-text">
+        Escribe tu duda sobre <strong>Tipo de empleo</strong>, <strong>Distrito</strong> o cómo subir tu <strong>Currículum</strong>:
+      </p>
+
+      <form id="form-duda-ayuda" class="modal-form">
+        <label for="input-duda" class="modal-label">Tu consulta:</label>
+        <textarea
+          id="input-duda"
+          class="modal-textarea"
+          rows="3"
+          placeholder="Ej. ¿Qué formato debe tener mi currículum o qué tipo de empleo me conviene?"
+          required
+        ></textarea>
+
+        <div id="respuesta-ia-box" class="ai-sim-box" hidden>
+          <span class="ai-badge">Simulación Asistente IA</span>
+          <p id="texto-respuesta-ia" class="ai-sim-text"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancelar-ayuda-p2" class="btn-neutral">
+            Cerrar
+          </button>
+          <button type="submit" class="btn-confirm">
+            Enviar duda
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

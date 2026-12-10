@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONECTA EMPLEO — Inicio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hci-body">
+  <main class="screen-container" aria-label="Pantalla 1: Conecta Empleo">
+    <header class="screen-header">
+      <h1 class="brand-title">CONECTA EMPLEO</h1>
+      <p class="screen-subtitle">Completa tus datos para continuar</p>
+    </header>
+
+    <section class="form-stack" aria-label="Opciones de registro inicial">
+      <button
+        type="button"
+        id="btn-nombre-apellido"
+        class="option-btn option-btn--primary"
+        aria-haspopup="dialog"
+        aria-controls="modal-campo"
+      >
+        <span class="option-label">Nombre y apellido</span>
+        <span id="valor-nombre" class="option-value">Toca para ingresar texto</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-distrito"
+        class="option-btn option-btn--secondary"
+        aria-haspopup="dialog"
+        aria-controls="modal-campo"
+      >
+        <span class="option-label">Distrito</span>
+        <span id="valor-distrito" class="option-value">Toca para ingresar o elegir distrito</span>
+      </button>
+
+      <a
+        href="pantalla2.html"
+        id="btn-siguiente"
+        class="next-btn"
+        role="button"
+      >
+        Siguiente
+      </a>
+    </section>
+
+    <button
+      type="button"
+      id="btn-ayuda"
+      class="help-fab"
+      aria-label="Ayuda"
+      title="Ayuda"
+    >
+      ayuda
+    </button>
+  </main>
+
+  <!-- Ventana flotante (modal) para ingresar texto -->
+  <div
+    id="modal-campo"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-titulo" class="modal-title">Ingresar dato</h2>
+        <button
+          type="button"
+          id="btn-cerrar-modal"
+          class="modal-close"
+          aria-label="Cerrar ventana"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="form-campo" class="modal-form">
+        <label id="label-campo" for="input-campo" class="modal-label">
+          Escribe aquí:
+        </label>
+        <input
+          type="text"
+          id="input-campo"
+          class="modal-input"
+          placeholder="Escribe tu texto..."
+          required
+        />
+        <p id="mensaje-feedback" class="modal-feedback" role="status" aria-live="polite"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancelar-modal" class="btn-neutral">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-confirm">
+            Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ventana flotante de ayuda (HCI: asistencia y documentación) -->
+  <div
+    id="modal-ayuda"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-ayuda"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="titulo-ayuda" class="modal-title">Ayuda — Conecta Empleo</h2>
+        <button
+          type="button"
+          id="btn-cerrar-ayuda"
+          class="modal-close"
+          aria-label="Cerrar ayuda"
+        >
+          &times;
+        </button>
+      </div>
+      <p class="modal-text">
+        Presiona <strong>Nombre y apellido</strong> o <strong>Distrito</strong> para abrir la ventana flotante e ingresar tus datos. Luego selecciona <strong>Siguiente</strong> para pasar a la segunda pantalla.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btn-entendido-ayuda" class="btn-confirm">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

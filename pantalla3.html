@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONECTA EMPLEO — Confirmación y Envío Final</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hci-body">
+  <main class="screen-container screen-container--p3" aria-label="Pantalla 3: Recomendaciones, Ayuda y Enviar todo terminado">
+    <!-- Barra superior fiel al boceto: Recomendaciones ? a la izquierda y Ayuda ? a la derecha -->
+    <header class="p3-top-bar">
+      <button
+        type="button"
+        id="btn-recomendaciones"
+        class="white-btn white-btn--pill"
+        aria-haspopup="dialog"
+        aria-controls="modal-recomendaciones"
+      >
+        Recomendaciones <span class="q-mark" aria-hidden="true">?</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-ayuda-p3"
+        class="white-btn white-btn--circle"
+        aria-haspopup="dialog"
+        aria-controls="modal-ayuda-p3"
+        title="Consultar dudas"
+      >
+        ayuda <span class="q-mark" aria-hidden="true">?</span>
+      </button>
+    </header>
+
+    <!-- Centro protagonista según boceto: botón grande blanco "Enviar todo terminado" -->
+    <section class="p3-center-stage" aria-label="Envío final de datos">
+      <button
+        type="button"
+        id="btn-enviar-todo"
+        class="white-btn white-btn--hero"
+      >
+        Enviar todo terminado
+      </button>
+
+      <!-- Aviso destacado de éxito al completar -->
+      <div
+        id="banner-exito-p3"
+        class="success-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <div class="success-icon" aria-hidden="true">&#10004;</div>
+        <h2 class="success-title">¡Todo se completó con éxito!</h2>
+        <p id="detalle-resumen-p3" class="success-text"></p>
+      </div>
+    </section>
+
+    <!-- Navegación inferior con botones blancos -->
+    <nav class="nav-footer p3-nav" aria-label="Navegación entre pantallas">
+      <a href="pantalla2.html" class="white-btn white-btn--nav">&larr; Anterior</a>
+      <a href="index.html" class="white-btn white-btn--nav">Inicio</a>
+    </nav>
+  </main>
+
+  <!-- Modal 1: Recomendaciones (pasos a seguir al mandar la encuesta/postulación) -->
+  <div
+    id="modal-recomendaciones"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-recomendaciones"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="titulo-recomendaciones" class="modal-title">Recomendaciones antes de enviar</h2>
+        <button
+          type="button"
+          id="btn-cerrar-recomendaciones"
+          class="modal-close"
+          aria-label="Cerrar recomendaciones"
+        >
+          &times;
+        </button>
+      </div>
+
+      <ol class="steps-list">
+        <li>Verifica que tu <strong>Nombre y apellido</strong> y tu <strong>Distrito</strong> estén escritos correctamente.</li>
+        <li>Confirma que elegiste el <strong>Tipo de empleo</strong> adecuado y adjuntaste tu <strong>Currículum</strong> en la pantalla anterior.</li>
+        <li>Presiona el botón <strong>"Enviar todo terminado"</strong> en el centro de la pantalla.</li>
+        <li>Espera el mensaje verde de confirmación que indica que <strong>todo se completó con éxito</strong>.</li>
+      </ol>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-ok-recomendaciones" class="white-btn white-btn--modal">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Ayuda para consultar dudas (con simulación de IA identificada) -->
+  <div
+    id="modal-ayuda-p3"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-ayuda-p3"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="titulo-ayuda-p3" class="modal-title">Ayuda — Consulta tus dudas</h2>
+        <button
+          type="button"
+          id="btn-cerrar-ayuda-p3"
+          class="modal-close"
+          aria-label="Cerrar ayuda"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="form-ayuda-p3" class="modal-form">
+        <label for="input-duda-p3" class="modal-label">¿Qué duda tienes antes de finalizar?</label>
+        <textarea
+          id="input-duda-p3"
+          class="modal-textarea"
+          rows="3"
+          placeholder="Ej. ¿Puedo editar mis datos después de enviar todo terminado?"
+          required
+        ></textarea>
+
+        <div id="respuesta-ia-p3" class="ai-sim-box" hidden>
+          <span class="ai-badge">Simulación Asistente IA</span>
+          <p id="texto-ia-p3" class="ai-sim-text"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancelar-ayuda-p3" class="white-btn white-btn--modal">
+            Cerrar
+          </button>
+          <button type="submit" class="white-btn white-btn--modal">
+            Consultar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
